@@ -1,0 +1,31 @@
+# Godot generated files
+.godot/
+.import/
+export_credentials.cfg
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Machine learning checkpoints
+*.pt
+*.pth
+*.onnx
+
+# IDE configuration
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db# Godot 4+ specific ignores
+.godot/
+/android/
