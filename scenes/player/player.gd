@@ -33,6 +33,8 @@ var cooldown_timer: float = 0.0
 
 var dodge_direction: Vector2 = Vector2.ZERO
 var last_direction: Vector2 = Vector2.DOWN
+# Combat
+@onready var weapon = $Weapon
 
 
 func _ready() -> void:
@@ -62,6 +64,10 @@ func _physics_process(delta: float) -> void:
 		if not is_dodging and cooldown_timer <= 0.0:
 			if stamina >= dodge_cost:
 				start_dodge()
+				
+	# Combat input
+	if not is_dodging:
+		handle_combat()
 
 	# Movement
 	if is_dodging:
@@ -139,3 +145,20 @@ func die() -> void:
 
 	died.emit()
 	print("Player defeated")
+	
+
+func handle_combat() -> void:
+	if not weapon.can_attack():
+		return
+
+	# Light attack
+	if Input.is_action_just_pressed("attack_light"):
+		if stamina >= weapon.LIGHT_STAMINA:
+			if weapon.light_attack():
+				use_stamina(weapon.LIGHT_STAMINA)
+
+	# Heavy attack
+	elif Input.is_action_just_pressed("attack_heavy"):
+		if stamina >= weapon.HEAVY_STAMINA:
+			if weapon.heavy_attack():
+				use_stamina(weapon.HEAVY_STAMINA)

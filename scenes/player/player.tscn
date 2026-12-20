@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bf5by52pxgk04"]
 
 [ext_resource type="Texture2D" uid="uid://coqgct3hxxr0t" path="res://icon.svg" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://bfpnd2cud6ueh" path="res://scenes/player/weapon.tscn" id="2_dovo2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
 size = Vector2(32, 32)
@@ -18,3 +19,5 @@ shape = SubResource("RectangleShape2D_onrkg")
 [node name="Icon" type="Sprite2D" parent="." unique_id=520799034]
 scale = Vector2(0.265625, 0.25)
 texture = ExtResource("1_4flbx")
+
+[node name="Weapon" parent="." unique_id=1304187570 instance=ExtResource("2_dovo2")]

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bfpnd2cud6ueh"]
+
+[ext_resource type="Script" uid="uid://ctn48kwsrff4e" path="res://scripts/combat/weapon.gd" id="1_krih0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_krih0"]
+radius = 95.0
+
+[node name="Weapon" type="Node2D" unique_id=1304187570]
+script = ExtResource("1_krih0")
+
+[node name="SwordSprite" type="Sprite2D" parent="." unique_id=1300244733]
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1617491561]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=454853668]
+shape = SubResource("CircleShape2D_krih0")
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=1763893271]
+wait_time = 0.35
+one_shot = true
