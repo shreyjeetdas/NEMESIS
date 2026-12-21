@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://b57frf0vxtl5r"]
+
+[ext_resource type="Script" uid="uid://d0cnh14butaxh" path="res://scripts/enemies/training_dummy.gd" id="1_51iuj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_51iuj"]
+size = Vector2(40, 40)
+
+[node name="TrainingDummy" type="CharacterBody2D" unique_id=816209328]
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_51iuj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=650375861]
+modulate = Color(1, 0.64705884, 0, 1)
+scale = Vector2(0.3, 0.3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=415420416]
+shape = SubResource("RectangleShape2D_51iuj")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=634750082]
+offset_left = -25.0
+offset_top = -35.0
+offset_right = 25.0
+offset_bottom = -8.0
+show_percentage = false
+
+[node name="RespawnTimer" type="Timer" parent="." unique_id=1727063561]
+wait_time = 3.0
+one_shot = true
+
+[node name="HitFlashTimer" type="Timer" parent="." unique_id=1285236991]
+wait_time = 0.15
+one_shot = true

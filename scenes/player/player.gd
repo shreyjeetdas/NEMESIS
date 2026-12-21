@@ -40,6 +40,8 @@ var last_direction: Vector2 = Vector2.DOWN
 func _ready() -> void:
 	health = max_health
 	stamina = max_stamina
+	
+	add_to_group("player")
 
 
 func _physics_process(delta: float) -> void:

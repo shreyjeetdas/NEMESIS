@@ -96,6 +96,7 @@ func execute_attack(
 	attack_visual_time = 0.18
 
 	attack_performed.emit(attack_type, damage)
+	detect_hits()
 
 	print("Attack: ", attack_type, " | Damage: ", damage)
 
@@ -128,3 +129,39 @@ func _draw() -> void:
 		5.0,
 		true
 	)
+
+func detect_hits() -> void:
+	var targets = get_tree().get_nodes_in_group("damageable")
+
+	var minimum_dot = cos(deg_to_rad(current_arc / 2.0))
+
+	for target in targets:
+		if not target.has_method("take_damage"):
+			continue
+
+		if not target.is_visible_in_tree():
+			continue
+
+		var offset: Vector2 = (
+			target.global_position - global_position
+		)
+
+		var distance: float = offset.length()
+
+		# Check attack range
+		if distance > current_range:
+			continue
+
+		var direction_to_target = offset.normalized()
+
+		var dot_product = attack_direction.dot(
+			direction_to_target
+		)
+
+		# Check attack angle
+		if distance > 0.001 and dot_product < minimum_dot:
+			continue
+
+		target.take_damage(current_damage)
+
+		print("Target hit: ", target.name)
